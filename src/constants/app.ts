@@ -1,15 +1,15 @@
 // import the express application and type definition
 import express, { Express } from "express";
 
-import itemRoutes from "./api/v1/routes/itemRoutes";
-import userRoutes from "./api/v1/routes/userRoutes";
-import adminRoutes from "./api/v1/routes/adminRoutes";
-import errorHandler from "./api/v1/middleware/errorHandler";
+//import itemRoutes from "../api/v1/routes/itemRoutes";
+//import userRoutes from "../api/v1/routes/userRoutes";
+//import adminRoutes from "../api/v1/routes/adminRoutes";
+import errorHandler from "../api/v1/middleware/errorHandler";
 import {
     accessLogger,
     errorLogger,
     consoleLogger,
-} from "./api/v1/middleware/logger";
+} from "../api/v1/middleware/logger";
 
 // initialize the express application
 const app: Express = express();
@@ -24,9 +24,15 @@ interface HealthCheckResponse {
 }
 // Middleware START
 
-app.use(accessLogger);
-app.use(errorLogger);
-app.use(consoleLogger);
+if (process.env.NODE_ENV === "production") {
+    // In production, log to files
+    app.use(accessLogger);
+    app.use(errorLogger);
+} else {
+    // In development, log to console for immediate feedback
+    app.use(consoleLogger);
+}
+
 
 // Ensures incoming body is correctly parsed to JSON, otherwise req.body would be undefined
 app.use(express.json());
@@ -50,9 +56,9 @@ app.get("/api/v1/health", (req, res) => {
 
 // Route Imports START
 // "/api/v1/items" will prefix all item routes
-app.use("/api/v1/items", itemRoutes);
-app.use("/api/v1/users", userRoutes);
-app.use("/api/v1/admin", adminRoutes);
+//app.use("/api/v1/items", itemRoutes);
+//app.use("/api/v1/users", userRoutes);
+//app.use("/api/v1/admin", adminRoutes);
 
 // Route Imports END
 
