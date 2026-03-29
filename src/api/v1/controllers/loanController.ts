@@ -74,7 +74,7 @@ export const updateLoan = async (
         const { applicant, amount, status } = req.body;
 
         // create the update Loan object with the fields to be updated
-        const updatedLoan: Loan = await LoanService.updateLoan(id, {
+        const updatedLoan: Loan = await LoanService.updateLoan(id.toString(), {
             applicant,
             amount,
             status,
@@ -102,7 +102,7 @@ export const deleteLoan = async (
     try {
         const id: number = Number(req.params.id);
 
-        await LoanService.deleteLoan(id);
+        await LoanService.deleteLoan(id.toString());
         res.status(HTTP_STATUS.OK).json(
             successResponse("Loan successfully deleted")
         );

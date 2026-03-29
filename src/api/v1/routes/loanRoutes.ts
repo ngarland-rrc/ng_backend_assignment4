@@ -1,6 +1,6 @@
 import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
-import { itemSchemas } from "../validations/LoanValidation";
+import { loanSchemas } from "../validations/loanValidation";
 import * as loanController from "../controllers/loanController";
 import authenticate from "../middleware/authenticate";
 import isAuthorized from "../middleware/authorize";
@@ -18,6 +18,11 @@ router.post(
     isAuthorized({ hasRole: ["admin", "manager"] } as AuthorizationOptions),
     validateRequest(loanSchemas.create),
     loanController.createLoan
+);
+
+router.get(
+    "/:id",
+    loanController.getLoanById
 );
 
 router.put(
