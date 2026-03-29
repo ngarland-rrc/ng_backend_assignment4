@@ -1,6 +1,6 @@
 import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
-import { loanSchemas } from "../validations/loanValidation";
+import { loanSchemas } from "../validation/loanValidations";
 import * as loanController from "../controllers/loanController";
 import authenticate from "../middleware/authenticate";
 import isAuthorized from "../middleware/authorize";

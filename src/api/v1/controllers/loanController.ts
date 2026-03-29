@@ -88,6 +88,24 @@ export const updateLoan = async (
     }
 };
 
+export const getLoanById = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const id: number = Number(req.params.id);
+
+        await LoanService.getLoanById(id.toString());
+        res.status(HTTP_STATUS.OK).json(
+            successResponse("Loan successfully deleted")
+        );
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
+
 /**
  * Manages requests and responses to delete an Loan
  * @param req - The express Request
