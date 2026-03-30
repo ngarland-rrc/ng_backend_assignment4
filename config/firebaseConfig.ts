@@ -3,7 +3,7 @@ import { getFirestore, Firestore } from "firebase-admin/firestore";
 import { getAuth, Auth } from "firebase-admin/auth";
 
 // You'll n eed to replace this with your actual service account file name
-import serviceAccount from "../";
+import serviceAccount from "../module4-backend-assignment-firebase-adminsdk-fbsvc-f8588a9b93.json";
 
 // initialize the Firebase app with our service account key
 initializeApp({
