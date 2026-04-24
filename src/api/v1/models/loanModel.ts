@@ -1,5 +1,5 @@
 export interface Loan {
-    id: number;
+    id: string;
     applicant: string;
     amount: number;
     status: string;

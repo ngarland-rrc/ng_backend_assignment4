@@ -24,10 +24,15 @@ export const getAllLoans = async (): Promise<Loan[]> => {
         const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
         const loans: Loan[] = snapshot.docs.map((doc) => {
             const data: DocumentData = doc.data();
+
+            const createdAt =
+                data.createdAt?.toDate
+                    ? data.createdAt.toDate()
+                    : new Date(data.createdAt);
             return {
-                id: Number(doc.id),
+                id: (doc.id),
                 ...data,
-                createdAt: data.createdAt.toDate(),
+                createdAt,
             } as Loan;
         });
 
@@ -72,7 +77,7 @@ export const getLoanById = async (id: string): Promise<Loan> => {
 
     const data: DocumentData | undefined = doc.data();
     const loan: Loan = {
-        id: Number(doc.id),
+        id: (doc.id),
         ...data,
     } as Loan;
 

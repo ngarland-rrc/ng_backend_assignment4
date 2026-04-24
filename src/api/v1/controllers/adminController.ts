@@ -17,9 +17,9 @@ export const setCustomClaims = async (
     res: Response,
     next: NextFunction
 ): Promise<void> => {
-    try {
-        const { uid, roles } = req.body;
+    const { uid, roles } = req.body;
 
+    try {
         await auth.setCustomUserClaims(uid, roles);
 
         res.status(HTTP_STATUS.OK).json(

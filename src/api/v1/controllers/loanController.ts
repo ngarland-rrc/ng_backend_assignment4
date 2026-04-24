@@ -94,11 +94,11 @@ export const getLoanById = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const id: number = Number(req.params.id);
+        const id: string = String(req.params.id);
 
-        await LoanService.getLoanById(id.toString());
+        const loan = await LoanService.getLoanById(id);
         res.status(HTTP_STATUS.OK).json(
-            successResponse("Loan successfully deleted")
+            successResponse(loan, "Loan successfully retrieved")
         );
     } catch (error: unknown) {
         next(error);
@@ -118,7 +118,7 @@ export const deleteLoan = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const id: number = Number(req.params.id);
+        const id: string = String(req.params.id);
 
         await LoanService.deleteLoan(id.toString());
         res.status(HTTP_STATUS.OK).json(

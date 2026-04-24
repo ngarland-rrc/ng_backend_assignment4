@@ -12,8 +12,8 @@ export const getUserDetails = async (
     res: Response,
     next: NextFunction
 ): Promise<void> => {
+    const id = req.params.id as string;
     try {
-        const id = req.params.id as string;
 
         const userRecord: UserRecord = await auth.getUser(id);
         res.status(HTTP_STATUS.OK).json(successResponse(userRecord));

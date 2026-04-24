@@ -9,7 +9,7 @@ import { AuthorizationOptions } from "../models/authorizationOptions";
 const router: Router = express.Router();
 
 // "/api/v1/loans" prefixes all below routes
-router.get("/", loanController.getAllLoans);
+router.get("/", authenticate, loanController.getAllLoans);
 
 // sequential order authenticate -> isAuthorized -> validateRequest -> createLoan
 router.post(
