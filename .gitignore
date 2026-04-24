@@ -1,2 +1,8 @@
 node_modules/
 dist/
+
+# Logs
+logs/
+*.log
+
+ng-module4-assignment-firebase-adminsdk-fbsvc-a95db5a78f.json
